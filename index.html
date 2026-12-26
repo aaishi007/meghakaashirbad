@@ -146,16 +146,13 @@ button,a{font:inherit;color:inherit}
 
 <div id="petals" aria-hidden="true"></div><div id="flash" aria-hidden="true"></div>
 <style>
-.song{position:absolute;right:4cqw;bottom:17.5cqw;width:46cqw;z-index:6;background:#3A2016;border:1.5px solid #C9A14A;border-radius:2.4cqw;overflow:hidden;box-shadow:0 2cqw 5cqw rgba(60,30,15,.35);opacity:0;pointer-events:none;transform:translateY(3cqw);transition:opacity .6s,transform .6s}
-.song.on{opacity:1;pointer-events:auto;transform:none}
-.song iframe,#yt{display:block;width:100%;aspect-ratio:16/9;border:0}
-.songbar{display:flex;align-items:center;gap:1cqw;padding:.6cqw .6cqw .6cqw 2.4cqw;color:#FFF1DC;font:italic 500 max(12px,3.1cqw)/1.2 'Cormorant Garamond',Georgia,serif}
-.songbar span{flex:1}
-.songbar button,.songpill{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit}
-.songpill{position:absolute;right:4cqw;bottom:17.5cqw;z-index:6;padding:0 4cqw;border-radius:999px;background:rgba(107,47,38,.88);border:1px solid rgba(255,230,210,.5);color:#FFF1DC;font:italic 600 max(13px,3.4cqw) 'Cormorant Garamond',Georgia,serif}
+#ytwrap{position:fixed;left:-400px;top:0;width:220px;height:220px;opacity:0;pointer-events:none;overflow:hidden}
+.mus{position:absolute;right:4cqw;top:4cqw;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,161,74,.8);background:rgba(255,248,236,.85);color:#6B2F26;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s;box-shadow:0 1cqw 3cqw rgba(60,30,15,.2)}
+.mus.on{opacity:1;pointer-events:auto}
+.mus .off{display:none}.mus.muted .on1{display:none}.mus.muted .off{display:block}
 </style>
-<div class="song" id="song" aria-label="Our song: Aaj Sajeya by Goldie Sohel"><div id="yt"></div><div class="songbar"><span>Aaj Sajeya · Goldie Sohel</span><button id="songx" aria-label="Pause the song"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></button></div></div>
-<button class="songpill" id="songpill" hidden>Play our song</button>
+<div id="ytwrap" aria-hidden="true"><div id="yt"></div></div>
+<button class="mus" id="mus" aria-label="Turn the music off"><svg class="on1" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <style>
 .bar{position:absolute;left:4cqw;right:4cqw;bottom:3cqw;display:flex;align-items:center;gap:1.5cqw;padding:1.2cqw;border-radius:999px;background:rgba(107,47,38,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,230,210,.45);z-index:5}
 .bar button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ivory)}
@@ -497,18 +494,19 @@ $('next').onclick = () => { go(cur + 1); };
 $('play').onclick = () => setPlay(!playing);
 addEventListener('keydown', e => { if (!opened) { if (e.key === 'Enter' || e.key === ' ') openInvite(); return; } if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 addEventListener('resize', () => deck.scrollTo({left: cur * deck.clientWidth}));
-// our song: the official video on YouTube, 0:09 to 0:33 on a loop, started by opening the doors
+// our song: 0:09 to 0:32 of the official video, played in the background once the doors open
 let yt = null, ytReady = false, wantSong = false;
-const startSong = () => { wantSong = true; $('songpill').hidden = true; if (ytReady) { $('song').classList.add('on'); yt.seekTo(9, true); yt.playVideo(); } };
-const stopSong = () => { wantSong = false; if (ytReady) yt.pauseVideo(); $('song').classList.remove('on'); if (ytReady) $('songpill').hidden = false; };
+const mus = $('mus');
+const setMus = on => { mus.classList.toggle('muted', !on); mus.setAttribute('aria-label', on ? 'Turn the music off' : 'Turn the music on'); };
+const startSong = () => { wantSong = true; mus.classList.add('on'); setMus(true); if (ytReady) { yt.unMute(); yt.seekTo(9, true); yt.playVideo(); } };
+const stopSong = () => { wantSong = false; setMus(false); if (ytReady) yt.pauseVideo(); };
 window.onYouTubeIframeAPIReady = () => {
-  yt = new YT.Player('yt', { videoId: '8mYeTuzBQr4', playerVars: { start: 9, end: 33, playsinline: 1, rel: 0, controls: 1 },
-    events: { onReady: () => { ytReady = true; yt.setVolume(75); if (wantSong) startSong(); else if (opened) $('songpill').hidden = false; },
-      onStateChange: e => { if (e.data === 0) { yt.seekTo(9, true); yt.playVideo(); } } } });
+  yt = new YT.Player('yt', { width: 220, height: 220, videoId: '8mYeTuzBQr4', playerVars: { start: 9, end: 32, playsinline: 1, rel: 0, controls: 0, disablekb: 1 },
+    events: { onReady: () => { ytReady = true; yt.setVolume(80); if (wantSong) startSong(); },
+      onStateChange: e => { if (e.data === 0 && wantSong) { yt.seekTo(9, true); yt.playVideo(); } } } });
 };
 { const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
-$('songx').onclick = stopSong;
-$('songpill').onclick = startSong;
+mus.onclick = () => wantSong ? stopSong() : startSong();
 
 const openInvite = () => { if (opened) return; opened = true; startSong(); $('cover').classList.add('go'); setTimeout(() => { $('cover').classList.add('done'); $('flash').classList.add('go'); }, 2100); $('petals').classList.add('on'); MEM.forEach(([f]) => { const im = new Image(); im.src = `img/${f}.jpg`; }); setTimeout(() => { $('cover').style.display = 'none'; }, 3200); mark(0); setPlay(playing); $('next').focus({preventScroll: true}); };
 $('open').onclick = openInvite;
