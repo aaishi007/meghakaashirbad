@@ -494,15 +494,15 @@ $('next').onclick = () => { go(cur + 1); };
 $('play').onclick = () => setPlay(!playing);
 addEventListener('keydown', e => { if (!opened) { if (e.key === 'Enter' || e.key === ' ') openInvite(); return; } if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 addEventListener('resize', () => deck.scrollTo({left: cur * deck.clientWidth}));
-// our song: 0:09 to 0:32 of the official video, played in the background once the doors open
+// our song: the official video from 0:09, played in the background once the doors open (volume about 2 dB below the earlier 80)
 let yt = null, ytReady = false, wantSong = false;
 const mus = $('mus');
 const setMus = on => { mus.classList.toggle('muted', !on); mus.setAttribute('aria-label', on ? 'Turn the music off' : 'Turn the music on'); };
 const startSong = () => { wantSong = true; mus.classList.add('on'); setMus(true); if (ytReady) { yt.unMute(); yt.seekTo(9, true); yt.playVideo(); } };
 const stopSong = () => { wantSong = false; setMus(false); if (ytReady) yt.pauseVideo(); };
 window.onYouTubeIframeAPIReady = () => {
-  yt = new YT.Player('yt', { width: 220, height: 220, videoId: '8mYeTuzBQr4', playerVars: { start: 9, end: 32, playsinline: 1, rel: 0, controls: 0, disablekb: 1 },
-    events: { onReady: () => { ytReady = true; yt.setVolume(80); if (wantSong) startSong(); },
+  yt = new YT.Player('yt', { width: 220, height: 220, videoId: '8mYeTuzBQr4', playerVars: { start: 9, playsinline: 1, rel: 0, controls: 0, disablekb: 1 },
+    events: { onReady: () => { ytReady = true; yt.setVolume(64); if (wantSong) startSong(); },
       onStateChange: e => { if (e.data === 0 && wantSong) { yt.seekTo(9, true); yt.playVideo(); } } } });
 };
 { const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
