@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Megha and Aaishi wedding invite</title>
-<meta name="claude:search" content="A wedding invitation website for Megha Verma and Aaishi Ashirbad, 30 to 31 January 2027 at The Club, SOBHA International City, Gurugram. Guests open a sealed teal-and-gold card, then page through a blessing, the invitation with a picture of the venue, a live countdown, the Haldi, Engagement and Sangeet, and Baraat and Pheras, the venue with a map link, a stack of polaroid memories, and the hashtag #MeghaKaAshirbad. Looks like an illustrated Indian palace invite with marigold torans, arches and brass bells.">
+<meta name="claude:search" content="A wedding invitation website for Megha Verma and Aaishi Ashirbad, 30 to 31 January 2027 at The Club, SOBHA International City, Gurugram. Guests open a sealed teal-and-gold card, then page through a blessing, the invitation with a picture of the venue, a live countdown, the Haldi, Engagement and Sangeet, and Baraat and Pheras, the venue with a map link, a photo from the proposal, and the hashtag #MeghaKaAshirbad. Looks like an illustrated Indian palace invite with marigold torans, arches and brass bells.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Tiro+Devanagari+Hindi&family=Caveat:wght@500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
@@ -68,8 +68,8 @@ button,a{font:inherit;color:inherit}
 .vshow{position:absolute;left:8.5%;width:83%;top:30%;aspect-ratio:1000/560;border:2px solid var(--gold);box-shadow:0 2cqw 5cqw rgba(0,0,0,.45);overflow:hidden;background:#083C86}
 .vshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 6s ease}
 .vshow img.on{opacity:1;transform:scale(1)}
-.stack{position:absolute;left:50%;top:47%;width:64cqw;aspect-ratio:.8;transform:translate(-50%,-50%);cursor:pointer}
-.pol{position:absolute;inset:0;margin:0;background:#FFFDF6;padding:3cqw 3cqw 14cqw;box-shadow:0 2.4cqw 6cqw rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .8s}
+.stack{position:absolute;left:50%;top:47%;width:80cqw;aspect-ratio:80/67.5;transform:translate(-50%,-50%)}
+.pol{position:absolute;inset:0;margin:0;background:#FFFDF6;padding:3cqw 3cqw 9cqw;box-shadow:0 2.4cqw 6cqw rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .8s}
 .pol img{display:block;width:100%;height:100%;object-fit:cover;background:#ddd}
 .pol figcaption{position:absolute;left:0;right:0;bottom:3.6cqw;text-align:center;font-family:'Caveat',cursive;font-weight:600;font-size:7cqw;line-height:1;color:#3A2A22}
 .pol::before{content:'';position:absolute;top:-3.4cqw;left:50%;width:18cqw;height:6cqw;transform:translateX(-50%) rotate(-3deg);background:rgba(239,217,174,.85);box-shadow:0 .5cqw 1cqw rgba(0,0,0,.15)}
@@ -130,11 +130,10 @@ button,a{font:inherit;color:inherit}
     <a class="btn a" style="margin-top:2cqw" href="https://www.google.com/maps/search/?api=1&amp;query=The+Club+SOBHA+International+City+Sector+109+Gurugram" target="_blank" rel="noopener">Open in Google Maps</a></div>
 </section>
 
-<section class="pg" data-label="Our moments" aria-label="Our moments" id="pg-mem">
+<section class="pg" data-label="The Yes Moment" aria-label="The Yes Moment" id="pg-mem">
   <svg class="art" id="art-mem" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <div class="t" style="top:10.5%;gap:1cqw"><p class="ttl a">Our moments</p><p class="sm a ink" style="font-style:italic">A few of our favourite memories</p></div>
-  <div class="stack" id="stack" role="button" tabindex="0" aria-label="Show the next photo"></div>
-  <p class="sm" id="memhint" style="position:absolute;left:0;right:0;top:80.5%;text-align:center;color:var(--teal);margin:0;font-style:italic">Tap the photo for the next memory · 1 of 7</p>
+  <div class="t" style="top:10.5%;gap:1cqw"><p class="ttl a">The Yes Moment</p></div>
+  <div class="stack" id="stack"><figure class="pol" style="--r:-2deg"><img src="img/m-yes.jpg" alt="Aaishi's proposal to Megha"></figure></div>
 </section>
 
 <section class="pg" data-label="With love" aria-label="With love">
@@ -462,16 +461,6 @@ const tick = () => {
 };
 tick(); setInterval(tick, 1000);
 
-// memories: a stack of polaroids; the top one flies off and goes to the back
-const MEM = [['m-retro', 'Our 80s era'], ['m-ride', 'Saddle up'], ['m-sea', 'Salt air'], ['m-valley', 'Mountain mornings'], ['m-hills', 'Sunny meadows'], ['m-mural', 'Filmy, always'], ['m-yes', 'The yes']];
-const stack = $('stack');
-stack.innerHTML = MEM.map(([f, c], i) => `<figure class="pol" style="--r:${[-4, 3, -2, 5, -5, 2, -3, 4][i]}deg;z-index:${MEM.length - i}"><img src="img/${f}.jpg" alt="Megha and Aaishi: ${c}"><figcaption>${c}</figcaption></figure>`).join('');
-let pols = [...stack.children], busy = false;
-let shown = 1; const memCount = () => { $('memhint').textContent = `Tap the photo for the next memory · ${shown} of ${MEM.length}`; };
-const nextPol = () => { if (busy || shown >= MEM.length) return; busy = true; shown++; const top = pols.shift(); top.classList.add('fly'); setTimeout(() => { top.style.visibility = 'hidden'; busy = false; }, 800);
-  if (shown === MEM.length) { $('memhint').textContent = 'Tap › to continue'; stack.setAttribute('aria-label', 'The last photo: The yes'); } else memCount(); };
-stack.addEventListener('click', e => { e.stopPropagation(); nextPol(); });
-stack.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextPol(); } });
 
 // the hashtag copies itself
 $('tag').onclick = async () => { const b = $('tag'); try { await navigator.clipboard.writeText('#MeghaKaAshirbad'); b.textContent = 'Copied'; setTimeout(() => { b.textContent = '#MeghaKaAshirbad'; }, 1600); } catch (e) {} };
@@ -483,8 +472,8 @@ $('tag').onclick = async () => { const b = $('tag'); try { await navigator.clipb
 const deck = $('deck'), pages = [...deck.querySelectorAll('.pg')], N = pages.length;
 let cur = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, timer = 0, opened = false;
 const setPlay = v => { playing = v; $('play').setAttribute('aria-label', v ? 'Pause' : 'Play'); $('play-ic').innerHTML = v ? '<path d="M9 5v14M15 5v14"/>' : '<path d="M8 5l11 7-11 7z"/>'; arm(); };
-const arm = () => { clearTimeout(timer); if (playing && opened && cur < N - 1 && pages[cur].id !== 'pg-mem') timer = setTimeout(() => go(cur + 1), 6500); };
-const mark = i => { cur = i; pages.forEach((p, k) => p.classList.toggle('on', opened && k === i)); $('lbl').textContent = pages[i].dataset.label; $('cnt').textContent = `${i + 1} of ${N}`; $('memhint').style.opacity = pages[i].id === 'pg-mem' ? 1 : 0; $('prev').disabled = i === 0; $('next').disabled = i === N - 1; arm(); };
+const arm = () => { clearTimeout(timer); if (playing && opened && cur < N - 1) timer = setTimeout(() => go(cur + 1), 6500); };
+const mark = i => { cur = i; pages.forEach((p, k) => p.classList.toggle('on', opened && k === i)); $('lbl').textContent = pages[i].dataset.label; $('cnt').textContent = `${i + 1} of ${N}`; $('prev').disabled = i === 0; $('next').disabled = i === N - 1; arm(); };
 const go = i => { i = Math.max(0, Math.min(N - 1, i)); deck.scrollTo({left: i * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); if (i !== cur) mark(i); };
 let st = 0;
 deck.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== cur) mark(i); }, 80); });
@@ -509,7 +498,7 @@ window.onYouTubeIframeAPIReady = () => {
 mus.onclick = () => wantSong ? stopSong() : startSong();
 window.songState = () => ytReady ? { state: yt.getPlayerState(), t: +yt.getCurrentTime().toFixed(1), muted: yt.isMuted(), want: wantSong } : 'not ready';
 
-const openInvite = () => { if (opened) return; opened = true; startSong(); $('cover').classList.add('go'); setTimeout(() => { $('cover').classList.add('done'); $('flash').classList.add('go'); }, 2100); $('petals').classList.add('on'); MEM.forEach(([f]) => { const im = new Image(); im.src = `img/${f}.jpg`; }); setTimeout(() => { $('cover').style.display = 'none'; }, 3200); mark(0); setPlay(playing); $('next').focus({preventScroll: true}); };
+const openInvite = () => { if (opened) return; opened = true; startSong(); $('cover').classList.add('go'); setTimeout(() => { $('cover').classList.add('done'); $('flash').classList.add('go'); }, 2100); $('petals').classList.add('on'); { const im = new Image(); im.src = 'img/m-yes.jpg'; } setTimeout(() => { $('cover').style.display = 'none'; }, 3200); mark(0); setPlay(playing); $('next').focus({preventScroll: true}); };
 $('open').onclick = openInvite;
 mark(0);
 }
