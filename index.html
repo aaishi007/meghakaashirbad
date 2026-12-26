@@ -507,6 +507,7 @@ window.onYouTubeIframeAPIReady = () => {
 };
 { const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t); }
 mus.onclick = () => wantSong ? stopSong() : startSong();
+window.songState = () => ytReady ? { state: yt.getPlayerState(), t: +yt.getCurrentTime().toFixed(1), muted: yt.isMuted(), want: wantSong } : 'not ready';
 
 const openInvite = () => { if (opened) return; opened = true; startSong(); $('cover').classList.add('go'); setTimeout(() => { $('cover').classList.add('done'); $('flash').classList.add('go'); }, 2100); $('petals').classList.add('on'); MEM.forEach(([f]) => { const im = new Image(); im.src = `img/${f}.jpg`; }); setTimeout(() => { $('cover').style.display = 'none'; }, 3200); mark(0); setPlay(playing); $('next').focus({preventScroll: true}); };
 $('open').onclick = openInvite;
